@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList, RefreshControl, StyleSheet, View, ActivityIndicator } from 'react-native';
 import { FAB, Text } from 'react-native-paper';
-import { Redirect, useRouter } from 'expo-router';
+import { Redirect, useFocusEffect, useRouter } from 'expo-router';
 import { useAtomValue } from 'jotai';
-import { useFocusEffect } from '@react-navigation/native';
 import { authStateAtom, appReadyAtom, syncStatusAtom, lastSyncedAtAtom } from '../store/atoms';
 import { getUserGroups, getGroupMemberCount, getGroupItemCount, getSnobProfile, syncAllUserData } from '../lib/db';
 import { getMyInvites, acceptInvite, declineInvite, PendingInvite } from '../lib/api-client';
@@ -185,7 +184,7 @@ export default function HomeScreen() {
                 />
               ))}
             </View>
-          ) : null
+          ) : undefined
         }
         ListEmptyComponent={
           invites.length === 0 ? (
@@ -194,7 +193,7 @@ export default function HomeScreen() {
               title="No Groups Yet"
               message="Tap the + button to create a group, or join one from the web app."
             />
-          ) : null
+          ) : undefined
         }
         contentContainerStyle={groups.length === 0 && invites.length === 0 ? styles.emptyList : styles.list}
         refreshControl={

@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View, Alert } from 'react-native';
 import { Avatar, Button, Chip, Divider, List, Text, Surface } from 'react-native-paper';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { useAtom, useAtomValue } from 'jotai';
-import { useFocusEffect } from '@react-navigation/native';
 import { authStateAtom, lastSyncedAtAtom, syncStatusAtom } from '../store/atoms';
 import { logout } from '../lib/auth';
 import { getSnobProfile, clearDatabase } from '../lib/db';

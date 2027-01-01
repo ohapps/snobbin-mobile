@@ -1,3 +1,4 @@
+import { File } from 'expo-file-system';
 import * as ImagePicker from 'expo-image-picker';
 import { getBackendUrl } from './config';
 import { refreshAccessToken } from './auth';
@@ -106,15 +107,9 @@ export async function uploadImage(localUri: string): Promise<UploadedImage> {
 
   // Step 2: Upload to Cloudinary
   const formData = new FormData();
-  const filename = localUri.split('/').pop() || 'photo.jpg';
-  const match = /\.(\w+)$/.exec(filename);
-  const type = match ? `image/${match[1]}` : 'image/jpeg';
-
-  formData.append('file', {
-    uri: localUri,
-    name: filename,
-    type,
-  } as any);
+  // Expo's fetch reads the file's name, type and bytes from a File; it rejects
+  // React Native's older `{ uri, name, type }` form.
+  formData.append('file', new File(localUri) as unknown as Blob);
   formData.append('timestamp', timestamp);
   formData.append('folder', 'snobbin');
   formData.append('signature', signature);
