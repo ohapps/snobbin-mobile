@@ -24,7 +24,7 @@ React Native/Expo mobile app for Snobbin — offline-first ranking and review gr
 
 ## Tech Stack
 
-- Expo SDK 54 / React Native 0.81
+- Expo SDK 58 / React Native 0.88
 - expo-router (file-based routing)
 - expo-sqlite (local database for offline reads)
 - expo-auth-session (Auth0 native PKCE flow)

@@ -3,9 +3,8 @@ import { ActivityIndicator, FlatList, Platform, Pressable, RefreshControl, Scrol
 import { FAB, Searchbar, Menu, IconButton, Text, Portal, Modal, TextInput, Button } from 'react-native-paper';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
-import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
+import { useLocalSearchParams, useFocusEffect, useRouter, Stack } from 'expo-router';
 import { useAtom, useAtomValue } from 'jotai';
-import { useFocusEffect } from '@react-navigation/native';
 import { authStateAtom, itemSortAtom, ItemSortOption, syncingGroupIdsAtom } from '../../store/atoms';
 
 import {

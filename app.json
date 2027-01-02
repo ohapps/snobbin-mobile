@@ -7,7 +7,6 @@
     "icon": "./assets/images/icon.png",
     "scheme": "snobbin",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.snobbin.mobile",
@@ -22,7 +21,6 @@
         "backgroundColor": "#1976d2",
         "foregroundImage": "./assets/images/icon.png"
       },
-      "edgeToEdgeEnabled": true,
       "package": "com.snobbin.mobile",
       "permissions": [
         "android.permission.RECORD_AUDIO"
